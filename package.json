@@ -1,0 +1,48 @@
+{
+  "name": "tubescout-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop app to scout YouTube topics/videos, manage favorites, and auto-generate titles/scripts.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "dist": "electron-builder --win portable",
+    "dist:nsis": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "electron-store": "^8.2.1",
+    "node-fetch": "^3.3.2",
+    "papaparse": "^5.4.1",
+    "cheerio": "^1.0.0-rc.12"
+  },
+  "devDependencies": {
+    "electron": "^30.0.9",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.momo.tubescout",
+    "productName": "TubeScout",
+    "files": [
+      "**/*",
+      "!**/.cache"
+    ],
+    "asar": true,
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "artifactName": "TubeScout-Setup-${version}.exe"
+    }
+  }
+}
